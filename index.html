@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maré Residence</title>
+<meta name="claude:search" content="Protótipo de site de lançamento imobiliário para uma torre à beira-mar. A fachada ocupa a tela toda; ao passar o mouse em um andar aparece um cartão com tipo, área, preço e status, e ao clicar a câmera entra na planta do apartamento em tela cheia, com pontos numerados que abrem fotos de cada ambiente com a direção da vista, seletor de andar e controle de luz do dia à noite. Tem seletor de tipologias com unidades livres e painel do corretor com espelho de vendas e reservas. Visual escuro e quente, tipografia sem serifa.">
+<meta name="theme-color" content="#14110e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/fachada-2.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" data-home><b>Maré Residence</b><span>Av. Beira-Mar · Lumen Incorporadora</span></a>
+  <nav class="seg" aria-label="Navegação">
+    <button type="button" data-view="torre" aria-current="true">Torre</button>
+    <button type="button" data-view="plantas">Plantas</button>
+    <button type="button" data-view="galeria">Galeria</button>
+  </nav>
+  <div class="tright">
+    <a class="lnk" href="#painel" id="corr">Corretor</a>
+    <button class="cta" id="agendar" type="button">Agendar visita</button>
+  </div>
+</header>
+
+<main id="site">
+  <section class="hero" id="torre" aria-label="Fachada interativa">
+    <div class="scene" id="scene">
+      <img class="fach" src="assets/img/fachada-2.jpg" decoding="sync" fetchpriority="high" alt="Maré Residence, torre branca de varandas curvas com jardim vertical, de frente para o mar" width="2296" height="1760">
+      <svg id="pred" viewBox="0 0 2296 1760" preserveAspectRatio="none" aria-label="Apartamentos da torre"></svg>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+
+    <aside class="tipos" aria-labelledby="tipos-t">
+      <p class="k" id="tipos-t">Escolha a tipologia</p>
+      <div id="tlist"></div>
+    </aside>
+
+    <div class="card" id="card" hidden></div>
+
+    <div class="hfoot">
+      <p>11 pavimentos · 22 residências · entrega dez/2028</p>
+      <p class="hint"><span class="hm">Passe o mouse sobre a torre e escolha o andar</span><span class="ht">Toque em um andar da torre</span></p>
+    </div>
+  </section>
+
+  <section class="emp" id="galeria">
+    <div class="wrap eh">
+      <div>
+        <p class="k">O empreendimento</p>
+        <h2>Dois apartamentos por andar, todos com o mar à frente.</h2>
+      </div>
+      <p>Jardim vertical do térreo à cobertura, varandas curvas e lazer com piscina no térreo. Lofts de 1 dormitório do 1º ao 3º andar, 2 dormitórios do 4º ao 6º, 3 suítes do 7º ao 10º e duas coberturas no 11º, sob a marquise com terraço e piscina privativa.</p>
+    </div>
+    <div class="wrap"><dl class="nums" id="nums"></dl></div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galeria de ambientes"></div>
+    <div class="wrap gnav"><button class="rb ic" id="gprev" aria-label="Foto anterior">&#8592;</button><button class="rb ic" id="gnext" aria-label="Próxima foto">&#8594;</button></div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Maré Residence · realização Lumen Incorporadora · Av. Beira-Mar, 2.400</p>
+      <p>Imagens ilustrativas. Valores de tabela sujeitos a alteração. Protótipo com dados de exemplo. <a href="#painel">Área do corretor</a></p>
+    </div>
+  </footer>
+</main>
+
+<!-- Planta em tela cheia -->
+<section class="pv" id="pv" hidden aria-label="Planta do apartamento">
+  <div class="plan" id="plan">
+    <div class="pimg" id="pimg"></div>
+    <div class="phs" id="phs"></div>
+  </div>
+  <div class="pshade" aria-hidden="true"></div>
+  <p class="drag" aria-hidden="true">&#8592; Arraste para ver a planta inteira &#8594;</p>
+  <div class="ptl">
+    <button class="rb" type="button" id="pback">&#8592; Fachada</button>
+  </div>
+  <div class="fpick" id="fpick">
+    <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="flist"><span class="k">Escolha o andar</span><b id="fcur"></b><span aria-hidden="true" class="car">&#8964;</span></button>
+    <div class="flist" id="flist" hidden></div>
+  </div>
+  <aside class="ucard" id="ucard"></aside>
+  <div class="luz">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <input type="range" id="hora" min="0" max="100" value="0" aria-label="Horário: do dia para a noite">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    <span id="hlbl">12:00</span>
+  </div>
+</section>
+
+<!-- Ambiente -->
+<div class="room" id="room" hidden role="dialog" aria-modal="true" aria-labelledby="rt">
+  <div class="rc">
+    <div class="rimg" id="rimg">
+      <div class="cmp" id="cmp"></div>
+      <button class="rx" type="button" id="rx" aria-label="Fechar">&#10005;</button>
+      <button class="rnav p" type="button" id="rprev" aria-label="Ambiente anterior">&#8592;</button>
+      <button class="rnav n" type="button" id="rnext" aria-label="Próximo ambiente">&#8594;</button>
+    </div>
+    <div class="rf">
+      <div><p class="k" id="rk"></p><h2 id="rt"></h2><p class="rd" id="rd"></p></div>
+      <button class="cta" type="button" id="ragendar">Agendar visita</button>
+    </div>
+  </div>
+</div>
+
+<main class="painel" id="painel" hidden></main>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
